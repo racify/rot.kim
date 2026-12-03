@@ -6,8 +6,8 @@
 <title>rot.kim</title>
 <link id="site-favicon" rel="icon" type="image/png" href="favicon.png">
 
-<!-- Discord Image-Only Embed + White Sidebar -->
-<meta name="theme-color" content="#ffffff">
+<!-- Discord Image-Only Embed + #B9928F Sidebar -->
+<meta name="theme-color" content="#B9928F">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rot.kim/">
 <meta property="og:image" content="https://dcdn.dstn.to/avatars/488047218138546179.png?size=512">
@@ -17,22 +17,22 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --paper:#fcfbf9;
-  --paper-pure:#ffffff;
-  --rule:rgba(44,47,55,.075);
-  --margin-rule:rgba(186,112,112,.16);
-  --glass:rgba(255,255,255,.86);
-  --glass-hi:rgba(255,255,255,.96);
-  --ink:#24272e;
-  --pencil:#4a4f5b;
-  --mut:#737988;
-  --tone-hi:#eceef2;
-  --bd:rgba(27,29,34,.18);
-  --bd-hi:rgba(27,29,34,.42);
+  --paper:#faf7f2;
+  --paper-sheet:#fdfbf7;
+  --rule:rgba(68,62,56,.085);
+  --margin-rule:rgba(185,146,143,.34);
+  --ink:#2b2927;
+  --pencil:#524e4a;
+  --mut:#7d7771;
+  --accent:#B9928F;
+  --accent-soft:rgba(185,146,143,.28);
+  --tone-hi:#f1ece4;
+  --bd:rgba(43,41,39,.24);
+  --bd-hi:rgba(43,41,39,.52);
   --cell-0:#eef0f4;
   --cell-1:#cfd4df;
   --cell-2:#9ea5b5;
@@ -40,107 +40,70 @@
   --cell-4:#1b1d22;
   --font-display:"Architects Daughter","Patrick Hand",cursive,sans-serif;
   --font-body:"Patrick Hand","Architects Daughter",cursive,sans-serif;
+  --font-script:"Caveat","Architects Daughter",cursive,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
-  --ease-lush:cubic-bezier(.16,1,.3,1);
-  --ease-elastic:cubic-bezier(.34,1.45,.64,1);
-  --cur-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4 C12.9 7.8 16.2 11.1 21.6 12 C16.2 12.9 12.9 16.2 12 21.6 C11.1 16.2 7.8 12.9 2.4 12 C7.8 11.1 11.1 7.8 12 2.4 Z' fill='%23ffffff' stroke='%231b1d22' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 11 11, auto;
-  --cur-star-hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4 C12.9 7.8 16.2 11.1 21.6 12 C16.2 12.9 12.9 16.2 12 21.6 C11.1 16.2 7.8 12.9 2.4 12 C7.8 11.1 11.1 7.8 12 2.4 Z' fill='%23c7ccd6' stroke='%2315171c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 11 11, pointer;
-  box-sizing:border-box;
+  --ease-soft:cubic-bezier(.22,1.22,.36,1);
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0}
-::selection{background:rgba(199,204,214,.38);color:var(--ink)}
-html{min-height:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accent-soft);color:var(--ink)}
+html{min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body{
   min-height:100%;position:relative;
   background-color:var(--paper);
   font-family:var(--font-body);color:var(--ink);
-  cursor:var(--cur-star);
   overflow-x:hidden;
   -webkit-tap-highlight-color:transparent;
 }
 :focus-visible{outline:1.5px dashed var(--pencil);outline-offset:3px;border-radius:6px}
-svg{width:15px;height:15px;fill:currentColor;flex:none}
+svg{width:15px;height:15px;fill:currentColor;flex:none;shape-rendering:geometricPrecision}
 [hidden]{display:none!important}
-[data-href],button,a,[role="button"],[role="link"],.av.zoomable{cursor:var(--cur-star-hi)}
 
-/* Notebook Paper Texture + Ruled Lines */
-.bg-photo{
-  position:fixed;inset:-4%;z-index:0;pointer-events:none;
-  background-color:var(--paper);
-  background-image:url("bg.png"),url("bg.jpg");
-  background-position:center;
-  background-size:cover;
-  background-repeat:no-repeat;
-  opacity:.09;
-  filter:grayscale(1) contrast(1.12);
-  will-change:transform;
-  animation:bgDrift 46s ease-in-out infinite alternate;
-}
-@keyframes bgDrift{
-  0%{transform:translate3d(0,0,0) scale(1.02)}
-  50%{transform:translate3d(-1%,.7%,0) scale(1.05)}
-  100%{transform:translate3d(.9%,-.9%,0) scale(1.03)}
-}
+/* Notebook Paper Background */
+.bg-notebook,.bg-scrim{position:fixed;inset:0;pointer-events:none}
 .bg-notebook{
-  position:fixed;inset:0;z-index:1;pointer-events:none;
+  z-index:1;
   background-image:
-    linear-gradient(90deg,transparent 0,transparent max(22px,calc(50% - 248px)),var(--margin-rule) max(22px,calc(50% - 248px)),var(--margin-rule) max(23px,calc(50% - 247px)),transparent max(23px,calc(50% - 247px))),
+    linear-gradient(90deg,transparent 0,transparent max(22px,calc(50% - 246px)),var(--margin-rule) max(22px,calc(50% - 246px)),var(--margin-rule) max(23.5px,calc(50% - 244.5px)),transparent max(23.5px,calc(50% - 244.5px))),
     repeating-linear-gradient(180deg,transparent 0,transparent 27px,var(--rule) 27px,var(--rule) 28px);
-  background-position:0 18px;
-  mask-image:radial-gradient(85% 80% at 50% 45%,#000 55%,rgba(0,0,0,.35) 100%);
-  -webkit-mask-image:radial-gradient(85% 80% at 50% 45%,#000 55%,rgba(0,0,0,.35) 100%);
+  background-position:0 16px;
 }
 .bg-scrim{
-  position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(66% 56% at 50% 26%,rgba(252,251,249,.42),rgba(252,251,249,.86) 100%);
+  z-index:1;
+  background:radial-gradient(72% 64% at 50% 42%,rgba(250,247,242,.25),rgba(244,238,229,.78) 100%);
 }
 
-/* Handwriting Character & Line Reveal */
+/* Crisp Handwriting Character & Line Reveal */
 .pw-char{
   display:inline-block;
   opacity:0;
-  transform:translate3d(-3px,4px,0) rotate(-3deg) scale(.94);
-  filter:blur(1.2px);
-  animation:pencilChar .42s var(--ease-lush) var(--cd,0ms) forwards;
-  will-change:transform,opacity;
+  transform:translate3d(-2px,5px,0) rotate(-2.5deg) scale(.95);
+  animation:pencilChar .44s var(--ease-soft) var(--cd,0ms) forwards;
 }
 .pw-space{display:inline}
-@keyframes pencilChar{
-  0%{opacity:0;transform:translate3d(-3px,4px,0) rotate(-3deg) scale(.94);filter:blur(1.2px)}
-  65%{opacity:1;filter:blur(0)}
-  100%{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1);filter:blur(0)}
-}
+@keyframes pencilChar{to{opacity:1;transform:translate3d(0,0,0) rotate(0deg) scale(1)}}
 
 .write-reveal{
   opacity:0;
-  clip-path:inset(0 100% 0 0);
-  transform:translate3d(0,4px,0);
-  animation:pencilSweep .75s var(--ease-lush) var(--wd,0ms) forwards;
+  transform:translate3d(0,6px,0) scale(.99);
+  animation:pencilSweep .5s var(--ease-soft) var(--wd,0ms) forwards;
 }
-@keyframes pencilSweep{
-  0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translate3d(0,4px,0)}
-  20%{opacity:1}
-  100%{opacity:1;clip-path:inset(0 -4% 0 0);transform:translate3d(0,0,0)}
-}
+@keyframes pencilSweep{to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 
-/* Pencil Marker Highlighter Effect */
+/* #B9928F Pastel Highlighter Marker Stroke */
 .hl{
   position:relative;display:inline;padding:1px 6px;margin:0 -2px;
   color:var(--ink);font-weight:500;
-  border-radius:6px 8px 5px 7px;
-  background-image:linear-gradient(103deg,rgba(207,212,222,0) .8%,rgba(207,212,222,.56) 4%,rgba(225,228,235,.74) 94%,rgba(225,228,235,0) 99%);
+  border-radius:7px 9px 6px 8px;
+  background-image:linear-gradient(102deg,rgba(185,146,143,0) .8%,rgba(185,146,143,.28) 4%,rgba(185,146,143,.38) 94%,rgba(185,146,143,0) 99%);
   background-repeat:no-repeat;
-  background-position:0 60%;
-  background-size:0% 80%;
+  background-position:0 62%;
+  background-size:0% 78%;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
-  animation:markerDraw .95s var(--ease-lush) var(--hl-d,.4s) forwards;
+  animation:markerDraw .75s var(--ease) var(--hl-d,.4s) forwards;
 }
-@keyframes markerDraw{
-  from{background-size:0% 80%}
-  to{background-size:100% 80%}
-}
+@keyframes markerDraw{to{background-size:100% 78%}}
 
 /* Centered Notebook Layout */
 .shell{
@@ -149,42 +112,28 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   display:flex;flex-direction:column;justify-content:center;align-items:center;
   padding:32px 20px;
 }
-.wrap{
-  width:100%;max-width:440px;
-  display:flex;flex-direction:column;
-}
+.wrap{width:100%;max-width:440px;display:flex;flex-direction:column}
 
 /* Identity Row */
-.profile-row{
-  display:flex;align-items:center;gap:12px;
-  padding:2px 0;
-}
+.profile-row{display:flex;align-items:center;gap:11px;padding:2px 0}
 .av-entry{
   opacity:0;
-  transform:scale(.82) rotate(-6deg);
-  animation:sketchPop .68s var(--ease-elastic) 40ms forwards;
+  transform:scale(.86) rotate(-5deg);
+  animation:sketchPop .56s var(--ease-soft) 40ms forwards;
 }
-@keyframes sketchPop{
-  0%{opacity:0;transform:scale(.82) rotate(-6deg)}
-  100%{opacity:1;transform:scale(1) rotate(0deg)}
-}
+@keyframes sketchPop{to{opacity:1;transform:scale(1) rotate(0deg)}}
 
-/* Hand-Sketched Avatar Ring */
 .av{
   width:42px;height:42px;
   border-radius:52% 48% 51% 49% / 49% 52% 48% 51%;
-  background:var(--tone-hi);
-  background-position:center;background-size:cover;
+  background:var(--tone-hi) center/cover;
   position:relative;flex:none;
-  box-shadow:0 0 0 1.5px rgba(27,29,34,.38),2px 2px 0 rgba(27,29,34,.08);
-  transition:transform .42s var(--ease-elastic),box-shadow .34s var(--ease),border-radius .4s var(--ease);
+  border:1.5px solid rgba(43,41,39,.44);
+  cursor:pointer;
+  transition:transform .38s var(--ease-soft),border-color .26s var(--ease),border-radius .34s var(--ease);
 }
-.av.zoomable:hover{
-  transform:scale(1.09) rotate(-2deg);
-  border-radius:50%;
-  box-shadow:0 0 0 1.8px var(--ink),0 5px 15px rgba(27,29,34,.14);
-}
-.av.zoomable:active{transform:scale(.94)}
+.av:hover{transform:scale(1.06) rotate(-2deg);border-radius:50%;border-color:var(--ink)}
+.av:active{transform:scale(.94)}
 .av-deco{
   position:absolute;left:50%;top:50%;width:124%;height:124%;
   transform:translate(-50%,-50%);pointer-events:none;object-fit:contain;z-index:2;
@@ -200,56 +149,42 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
 .profile-copy{min-width:0;flex:1}
 .profile-row .name{
   font-family:var(--font-display);font-size:17px;font-weight:400;letter-spacing:.01em;line-height:1.25;
-  color:var(--ink);display:flex;align-items:center;gap:6px;min-width:0;
+  color:var(--ink);display:flex;align-items:center;gap:4px;min-width:0;
 }
 .profile-row .name>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.name-badges{display:inline-flex;align-items:center;gap:5px;flex:none;pointer-events:none;user-select:none}
+
+/* Compact Badges */
+.name-badges{display:inline-flex;align-items:center;gap:2px;margin-left:1px;flex:none;pointer-events:none;user-select:none}
 .badge-item{display:inline-flex;align-items:center;justify-content:center;pointer-events:none}
-.device-indicators{display:inline-flex;align-items:center;gap:3px}
-.device-indicators svg{width:13px;height:13px;display:block}
-.nitro-badge{width:14px;height:14px;object-fit:contain;display:block}
-.discord-activity{display:flex;align-items:center;gap:5px;margin-top:2px;min-width:0}
-.discord-activity svg{width:12.5px;height:12.5px;flex:none}
+.device-indicators{display:inline-flex;align-items:center;gap:2px}
+.device-indicators svg{width:12px;height:12px;display:block}
+.nitro-badge{width:13px;height:13px;object-fit:contain;display:block}
+
+/* Activity Text Only */
+.discord-activity{display:flex;align-items:center;margin-top:1px;min-width:0}
 .discord-activity .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.activity-icon{width:13.5px;height:13.5px;border-radius:3px;object-fit:cover;flex:none;display:none}
 
 /* Notebook Bio */
-.bio{font-size:15px;line-height:1.78;color:var(--pencil);margin:13px 0 15px;letter-spacing:.01em}
+.bio{font-size:15px;line-height:1.8;color:var(--pencil);margin:13px 0 15px;letter-spacing:.01em}
 .bio-line{display:block}
 
 /* Sketchbook Lyrics Card */
 .lyrics-card{
   position:relative;isolation:isolate;overflow:hidden;
-  display:none;grid-template-columns:64px 120px minmax(0,1fr);gap:12px;align-items:center;
-  margin:0 0 15px;padding:9px 14px 11px 9px;
-  border:1.3px solid rgba(27,29,34,.26);
+  display:none;grid-template-columns:68px 118px minmax(0,1fr);gap:12px;align-items:center;
+  margin:0 0 15px;padding:10px 14px 12px 10px;
+  border:1.3px solid rgba(43,41,39,.28);
   border-radius:14px 17px 13px 16px / 16px 13px 17px 14px;
-  background:linear-gradient(100deg,rgba(255,255,255,.94),rgba(245,246,249,.88));
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:2px 3px 0 rgba(27,29,34,.06),0 8px 22px rgba(27,29,34,.05);
-  transition:border-color .36s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease-elastic);
+  background:var(--paper-sheet);
+  transition:border-color .28s var(--ease),transform .38s var(--ease-soft);
 }
-.lyrics-card:hover{
-  border-color:var(--bd-hi);
-  box-shadow:3px 4px 0 rgba(27,29,34,.09),0 12px 26px rgba(27,29,34,.08);
-  transform:translateY(-1.5px);
-}
-.lyrics-card.on{display:grid;animation:cardSketchIn .65s var(--ease-lush) both}
+.lyrics-card:hover{border-color:var(--bd-hi);transform:translateY(-1.5px)}
+.lyrics-card.on{display:grid;animation:cardSketchIn .52s var(--ease-soft) both}
 @keyframes cardSketchIn{
-  0%{opacity:0;transform:translate3d(0,10px,0) scale(.985);filter:blur(3px)}
-  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+  0%{opacity:0;transform:translate3d(0,10px,0) scale(.98)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
-.lyrics-card-bg{
-  position:absolute;inset:-24px;z-index:0;pointer-events:none;
-  background:center/cover no-repeat;
-  filter:blur(18px) grayscale(.8) brightness(1.26);
-  opacity:.2;transform:scale(1.08);
-}
-.lyrics-card:after{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(100deg,rgba(255,255,255,.88),rgba(248,248,250,.82));
-}
-.lyrics-card>*:not(.lyrics-card-bg):not(.lyrics-progress){position:relative;z-index:1}
+.lyrics-card>*:not(.lyrics-progress){position:relative;z-index:1}
 
 .art-box{position:relative;overflow:hidden;background:var(--tone-hi)}
 .art-box .art-note-ic{
@@ -257,23 +192,45 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   width:18px;height:18px;
   transform:translate(-50%,-50%);
   fill:none;stroke:var(--pencil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
-  opacity:.55;transition:opacity .3s var(--ease);
+  opacity:.55;transition:opacity .24s var(--ease);
 }
 .art-box.loaded .art-note-ic{opacity:0}
 .art-box img{
   position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;display:block;
-  opacity:0;transform:scale(1.04);
-  transition:opacity .45s var(--ease),transform .6s var(--ease);
+  opacity:0;transform:scale(1.03);
+  transition:opacity .32s var(--ease),transform .42s var(--ease);
 }
 .art-box.loaded img{opacity:1;transform:scale(1)}
 
+/* Scrapbook Cover Frame with Random Tilt & Washi Tape */
 .lyrics-cover{
-  width:64px;height:64px;
-  border-radius:9px 11px 8px 10px;
-  border:1.2px solid rgba(27,29,34,.24);align-self:center;
-  transition:transform .4s var(--ease-elastic);
+  --cover-tilt:-2deg;
+  width:66px;height:66px;
+  padding:3px;
+  background:var(--paper-sheet);
+  border-radius:10px 7px 11px 8px / 8px 11px 7px 10px;
+  border:1.4px solid rgba(43,41,39,.42);
+  align-self:center;
+  cursor:pointer;
+  transform:rotate(var(--cover-tilt));
+  transition:transform .38s var(--ease-soft),border-color .26s var(--ease);
 }
-.lyrics-card:hover .lyrics-cover{transform:scale(1.04) rotate(-1deg)}
+.lyrics-cover img{
+  inset:3px;
+  width:calc(100% - 6px);height:calc(100% - 6px);
+  border-radius:7px 5px 8px 6px;
+}
+.lyrics-cover:after{
+  content:"";position:absolute;top:-5px;left:50%;z-index:3;
+  width:26px;height:9px;
+  transform:translateX(-50%) rotate(3deg);
+  background:rgba(185,146,143,.45);
+  border-left:1px dashed rgba(43,41,39,.2);
+  border-right:1px dashed rgba(43,41,39,.2);
+  pointer-events:none;
+}
+.lyrics-card:hover .lyrics-cover{transform:scale(1.04) rotate(0deg);border-color:var(--ink)}
+
 .lyrics-track,.lyrics-scroll{min-width:0}
 .lyrics-track b{
   font-family:var(--font-display);display:block;font-size:14.5px;font-weight:400;
@@ -286,29 +243,29 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
 
 .lyrics-progress{
   position:absolute;left:0;right:0;bottom:0;height:2px;z-index:2;
-  background:rgba(27,29,34,.08);pointer-events:none;
+  background:rgba(43,41,39,.08);pointer-events:none;
 }
 .lyrics-progress i{
   display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);
-  background:var(--pencil);
+  background:var(--accent);
   transition:transform .12s linear;
 }
 
 .lyrics-scroll{
   position:relative;height:64px;overflow:hidden;min-width:0;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 16%,#000 36%,#000 64%,rgba(0,0,0,.45) 84%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 16%,#000 36%,#000 64%,rgba(0,0,0,.45) 84%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 16%,#000 36%,#000 64%,rgba(0,0,0,.5) 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 16%,#000 36%,#000 64%,rgba(0,0,0,.5) 84%,transparent 100%);
 }
 .lyrics-line-track{position:relative;will-change:transform}
 .l-line{
   font-size:13px;line-height:1.36;padding:3px 0;
-  color:rgba(27,29,34,.36);filter:blur(.55px);
+  color:rgba(43,41,39,.38);
   transform:scale(.96);transform-origin:left center;
   white-space:normal;overflow-wrap:break-word;
-  transition:color .36s var(--ease),filter .36s var(--ease),transform .4s var(--ease);
+  transition:color .28s var(--ease),transform .34s var(--ease-soft);
 }
-.l-line.near{color:rgba(27,29,34,.6);filter:blur(.3px);transform:scale(.98)}
-.l-line.on{color:var(--ink);font-weight:600;filter:blur(0);transform:scale(1)}
+.l-line.near{color:rgba(43,41,39,.66);transform:scale(.98)}
+.l-line.on{color:var(--ink);font-weight:600;transform:scale(1)}
 .l-status{height:64px;display:flex;align-items:center;font-size:13px;color:var(--mut)}
 
 /* Recently Played Strip */
@@ -320,194 +277,247 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
 .r-slice{
   position:relative;flex:1 1 0%;min-width:0;height:100%;
   border-radius:7px 8px 6px 8px;overflow:hidden;
-  border:1.2px solid rgba(27,29,34,.22);background:var(--tone-hi);text-decoration:none;
+  border:1.2px solid rgba(43,41,39,.24);background:var(--tone-hi);cursor:pointer;
   opacity:0;
-  transform:translate3d(0,6px,0) scale(.95);
-  animation:slicePop .5s var(--ease-elastic) var(--sd,680ms) forwards;
-  transition:flex .52s var(--ease),border-color .34s var(--ease),filter .34s var(--ease),transform .34s var(--ease);
+  transform:translate3d(0,8px,0) scale(.95);
+  animation:slicePop .48s var(--ease-soft) var(--sd,680ms) forwards;
+  transition:flex .42s var(--ease-soft),border-color .26s var(--ease),transform .34s var(--ease-soft);
 }
-@keyframes slicePop{
-  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
-}
+@keyframes slicePop{to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 .r-slice .art-note-ic{width:13px;height:13px;opacity:.5}
-.recent-strip:hover .r-slice{filter:brightness(.91)}
 .recent-strip .r-slice:hover,
-.recent-strip .r-slice:focus-visible{flex:2.25 1 0%;border-color:var(--bd-hi);filter:brightness(1.02);z-index:2}
-.recent-strip .r-slice:active{transform:scale(.97)}
+.recent-strip .r-slice:focus-visible{flex:2.35 1 0%;border-color:var(--bd-hi);transform:translateY(-1.5px);z-index:2}
+.recent-strip .r-slice:active{transform:scale(.96)}
 
 /* Ruled Notebook Footer */
 .site-footer{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding-top:8px;margin-top:2px;
-  border-top:1.3px dashed rgba(27,29,34,.24);
+  border-top:1.3px dashed rgba(43,41,39,.26);
 }
-.footer-handle{
-  font-family:var(--font-display);font-size:14px;font-weight:400;
-  color:var(--pencil);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+.footer-handle{font-family:var(--font-display);font-size:14px;font-weight:400;color:var(--pencil);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .footer-icons{display:flex;align-items:center;gap:4px;flex:none}
 .foot-btn{
   width:30px;height:30px;border:0;border-radius:999px;
   background:transparent;color:var(--pencil);
-  display:grid;place-items:center;text-decoration:none;
-  transition:color .28s var(--ease),background .28s var(--ease),transform .38s var(--ease-elastic);
+  display:grid;place-items:center;text-decoration:none;cursor:pointer;
+  transition:color .24s var(--ease),background .24s var(--ease),transform .36s var(--ease-soft);
 }
-.foot-btn:hover{
-  color:var(--ink);
-  background:rgba(27,29,34,.065);
-  transform:translateY(-1.5px) scale(1.07);
-}
-.foot-btn:active{transform:scale(.91)}
+.foot-btn:hover{color:var(--ink);background:rgba(185,146,143,.18);transform:translateY(-1.5px) scale(1.06)}
+.foot-btn:active{transform:scale(.92)}
 .foot-btn svg{width:15px;height:15px;fill:currentColor}
 
-/* GitHub Popup Modal — Hand-Drawn Sketch Outline */
-.gh-modal{
+/* Pure Text Link Embed in Site Font (No Background, Border, or Box) */
+.bottom-link-embed{
+  position:fixed;left:14px;bottom:10px;z-index:180;
+  max-width:min(360px,calc(100vw - 28px));
+  background:none;border:0;padding:0;box-shadow:none;
+  font:400 13px/1.2 var(--font-body);color:var(--pencil);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  pointer-events:none;
+  opacity:0;transform:translate3d(0,4px,0);
+  transition:opacity .16s var(--ease),transform .22s var(--ease);
+}
+.bottom-link-embed.on{opacity:.85;transform:translate3d(0,0,0)}
+
+/* Random-Direction Pen-Slide Modals with Random Rest Tilt */
+.desk-modal{
   position:fixed;inset:0;z-index:150;
   display:grid;place-items:center;padding:20px;
-  background:rgba(27,29,34,0);
-  backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
+  overflow:hidden;
+  background:rgba(43,41,39,.34);
   opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .36s var(--ease),background .4s var(--ease),backdrop-filter .4s var(--ease),-webkit-backdrop-filter .4s var(--ease),visibility 0s linear .36s;
+  transition:opacity .24s var(--ease),visibility 0s linear .32s;
 }
-.gh-modal.on{
+.desk-modal.on{
   opacity:1;visibility:visible;pointer-events:auto;
-  background:rgba(27,29,34,.36);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:opacity .36s var(--ease),background .4s var(--ease),backdrop-filter .4s var(--ease),-webkit-backdrop-filter .4s var(--ease),visibility 0s linear 0s;
+  transition:opacity .2s var(--ease),visibility 0s linear 0s;
 }
-.gh-panel{
+.desk-slide{
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  --rest-rot:0deg;
+  --in-x:-105vw;--in-y:20vh;--in-r:-10deg;
+  --out-x:105vw;--out-y:-20vh;--out-r:10deg;
+  transform:rotate(var(--rest-rot));
+}
+.desk-modal.on .desk-slide{
+  animation:penSlideIn .46s cubic-bezier(.18,.88,.24,1) forwards;
+}
+.desk-modal.closing .desk-slide{
+  animation:penSlideOut .3s cubic-bezier(.4,0,.85,.4) forwards;
+}
+
+@keyframes penSlideIn{
+  0%{opacity:0;transform:translate3d(var(--in-x),var(--in-y),0) rotate(var(--in-r)) scale(.97)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotate(var(--rest-rot)) scale(1)}
+}
+@keyframes penSlideOut{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(var(--rest-rot)) scale(1)}
+  100%{opacity:0;transform:translate3d(var(--out-x),var(--out-y),0) rotate(var(--out-r)) scale(.97)}
+}
+
+/* Polaroid Frame (PFP & Song) */
+.polaroid-card{
   position:relative;
-  width:100%;max-width:410px;
-  border-radius:19px 23px 18px 22px / 22px 18px 23px 19px;
-  border:1.5px solid rgba(27,29,34,.56);
-  background:var(--glass-hi);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  overflow:visible;
-  box-shadow:0 22px 56px rgba(27,29,34,.18);
-  opacity:0;filter:blur(8px);transform:scale(.9) translate3d(0,14px,0) rotate(-1deg);
-  transition:transform .36s var(--ease),opacity .28s var(--ease),filter .32s var(--ease);
+  width:100%;max-width:292px;
+  padding:15px 15px 18px;
+  border-radius:3px 5px 4px 3px;
+  border:1.3px solid rgba(43,41,39,.28);
+  background:#faf6ee;
+  box-shadow:0 20px 44px rgba(43,41,39,.25),0 5px 12px rgba(43,41,39,.11);
 }
-.gh-panel:before{
-  content:"";position:absolute;inset:-4px -3px -3px -4px;
-  border-radius:22px 19px 23px 18px / 19px 23px 18px 22px;
-  border:1px solid rgba(27,29,34,.22);
+.polaroid-tape{
+  position:absolute;top:-11px;left:50%;z-index:2;
+  width:84px;height:21px;
+  transform:translateX(-50%) rotate(1.6deg);
+  background:rgba(185,146,143,.42);
+  border-left:1px dashed rgba(43,41,39,.2);
+  border-right:1px dashed rgba(43,41,39,.2);
   pointer-events:none;
-  transform:rotate(.65deg);
 }
-.gh-modal.on .gh-panel{
-  opacity:1;filter:blur(0);transform:scale(1) translate3d(0,0,0) rotate(0deg);
-  transition:transform .54s var(--ease-elastic),opacity .36s var(--ease),filter .36s var(--ease);
+.polaroid-photo{
+  width:100%;aspect-ratio:1/1;
+  border-radius:2px;
+  border:1.2px solid rgba(43,41,39,.26);
+  background:var(--tone-hi);
+  overflow:hidden;
 }
-.gh-top{
-  position:relative;isolation:isolate;overflow:hidden;
-  border-radius:18px 22px 0 0 / 21px 17px 0 0;
-  background:linear-gradient(160deg,#ffffff 0%,#f2f4f8 100%);
-  text-align:center;padding:22px 18px 18px;
+.polaroid-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid-meta{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:13px 2px 0;
+  font-family:var(--font-script);
+  font-size:21px;
+  font-weight:500;
+  line-height:1.1;
+  color:rgba(185,146,143,.75);
+  user-select:none;
+}
+.polaroid-title-link{
+  color:inherit;text-decoration:none;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .2s var(--ease);
+}
+.polaroid-title-link:hover{color:var(--ink)}
+.polaroid-meta span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.polaroid-meta .polaroid-right{flex:none;letter-spacing:.03em}
+
+/* Ripped Notebook Paper GitHub Sheet */
+.gh-sheet{
+  position:relative;isolation:isolate;overflow:visible;
+  width:100%;max-width:410px;
+  padding:10px 0;
+  background:
+    repeating-linear-gradient(180deg,transparent 0,transparent 25px,rgba(68,62,56,.065) 25px,rgba(68,62,56,.065) 26px),
+    var(--paper-sheet);
+  filter:drop-shadow(0 18px 34px rgba(43,41,39,.24));
+}
+.gh-sheet:before,.gh-sheet:after{
+  content:"";
+  position:absolute;left:-1px;right:-1px;height:11px;
+  background:var(--paper-sheet);
+  pointer-events:none;z-index:2;
+}
+.gh-sheet:before{
+  top:-10px;
+  clip-path:polygon(0% 100%,3% 28%,6% 85%,10% 18%,14% 78%,18% 35%,22% 90%,26% 22%,30% 76%,34% 40%,38% 88%,42% 15%,46% 82%,50% 32%,54% 92%,58% 24%,62% 78%,66% 36%,70% 86%,74% 20%,78% 80%,82% 38%,86% 88%,90% 25%,94% 76%,97% 34%,100% 100%);
+}
+.gh-sheet:after{
+  bottom:-10px;
+  clip-path:polygon(0% 0%,3% 72%,6% 15%,10% 82%,14% 22%,18% 65%,22% 10%,26% 78%,30% 24%,34% 60%,38% 12%,42% 85%,46% 18%,50% 68%,54% 8%,58% 76%,62% 22%,66% 64%,70% 14%,74% 80%,78% 20%,82% 62%,86% 12%,90% 75%,94% 24%,97% 66%,100% 0%);
 }
 .gh-pattern{
   position:absolute;inset:0;width:100%;height:100%;
-  z-index:0;opacity:.08;pointer-events:none;color:var(--ink);
+  z-index:0;opacity:.075;pointer-events:none;color:var(--pencil);
 }
-.gh-top>*:not(.gh-pattern){position:relative;z-index:1}
+.gh-sheet>*:not(.gh-pattern){position:relative;z-index:1}
+.gh-top{text-align:center;padding:18px 18px 16px}
 .gh-top .av2{
-  width:72px;height:72px;border-radius:48% 52% 49% 51% / 51% 48% 52% 49%;margin:0 auto 9px;
-  background:var(--tone-hi);background-position:center;background-size:cover;
-  box-shadow:0 6px 20px rgba(27,29,34,.12),0 0 0 1.6px rgba(27,29,34,.42);
-  transition:transform .42s var(--ease-elastic);
+  width:72px;height:72px;border-radius:50%;margin:0 auto 9px;
+  background:var(--tone-hi) center/cover;
+  border:1.5px solid rgba(43,41,39,.44);
+  transition:transform .36s var(--ease-soft);
 }
-.gh-top:hover .av2{transform:scale(1.06) rotate(-1.5deg)}
+.gh-top:hover .av2{transform:scale(1.05) rotate(-1.5deg)}
 .gh-top>#g-name{display:block;font-family:var(--font-display);font-size:21px;font-weight:400;line-height:1.2;color:var(--pencil)}
 .gh-top>#g-handle{display:block;margin-top:3px;color:var(--mut);font-size:13.5px}
-.gb{display:flex;gap:10px;margin-top:15px}
-.gb button{
-  flex:1;height:36px;padding:0 14px;
-  border:1.5px solid rgba(27,29,34,.28);
-  border-radius:999px;
-  background:var(--paper-pure);color:var(--pencil);font:500 13.5px var(--font-body);
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .38s var(--ease-elastic);
+
+/* Clickable Text Links Instead of Buttons */
+.gb{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.gh-action{
+  padding:2px 4px;border:0;background:transparent;cursor:pointer;
+  color:var(--pencil);font:400 15px var(--font-display);text-decoration:none;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:color .2s var(--ease),transform .28s var(--ease-soft);
 }
-.gb button:hover{color:#fff;background:var(--ink);border-color:var(--ink);transform:translateY(-1px)}
-.gb button:active{transform:scale(.96)}
-.gb button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gh-action:hover{color:var(--accent);transform:translateY(-1px)}
+.gh-action:active{transform:scale(.95)}
+.gh-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .contrib-card{
-  border-radius:0 0 17px 21px / 0 0 22px 18px;
-  padding:14px 16px 14px;
-  border-top:1.5px dashed rgba(27,29,34,.22);
-  background:rgba(255,255,255,.92);
+  padding:14px 16px 12px;
+  border-top:1.4px dashed rgba(43,41,39,.24);
 }
 .contrib-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .contrib-title{font-family:var(--font-display);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--pencil)}
 .contrib-pill{font-size:12px;font-variant-numeric:tabular-nums;color:var(--pencil)}
 .cg{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
-.cg i{aspect-ratio:1/1;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(27,29,34,.09);transition:transform .32s var(--ease-elastic)}
-.cg i:hover{transform:scale(1.24);z-index:2;position:relative}
+.cg i{aspect-ratio:1/1;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(27,29,34,.09);transition:transform .28s var(--ease-soft)}
+.cg i:hover{transform:scale(1.22);z-index:2;position:relative}
 .contrib-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;font-size:11.5px;color:var(--mut)}
 .contrib-months{display:flex;justify-content:space-between;flex:1;max-width:250px}
 .contrib-legend{display:inline-flex;align-items:center;gap:3px;flex:none}
 .contrib-legend i{width:8px;height:8px;border-radius:2.5px;display:block;border:1px solid rgba(27,29,34,.12)}
 .contrib-legend span{margin:0 3px}
 
-/* Faded Text-Only Hover Hint Positioned BELOW Target */
-.site-tip{
-  position:fixed;z-index:200;pointer-events:none;
-  max-width:260px;padding:2px 4px;
-  font:400 12.5px/1.3 var(--font-body);color:var(--mut);
-  text-shadow:0 1px 8px rgba(255,255,255,.95);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  opacity:0;transform:translate3d(-50%,-2px,0);
-  transition:opacity .24s var(--ease),transform .28s var(--ease);
-}
-.site-tip.on{opacity:.82;transform:translate3d(-50%,3px,0)}
-
 @media(max-width:520px){
   .shell{padding:24px 16px}
   .bg-notebook{background-image:repeating-linear-gradient(180deg,transparent 0,transparent 27px,var(--rule) 27px,var(--rule) 28px)}
-  .lyrics-card{grid-template-columns:56px 104px minmax(0,1fr);gap:10px;padding:8px 11px 10px 8px}
+  .lyrics-card{grid-template-columns:58px 102px minmax(0,1fr);gap:10px;padding:9px 11px 11px 9px}
   .lyrics-cover{width:56px;height:56px}
   .recent-strip{height:46px;gap:3px}
-  .site-tip{display:none}
+  .bottom-link-embed{display:none}
+  .polaroid-card{max-width:270px;padding:14px 14px 16px}
+  .polaroid-meta{font-size:19.5px;padding-top:12px}
 }
 @media(max-width:420px){
-  .lyrics-card{grid-template-columns:52px minmax(0,1fr)}
+  .lyrics-card{grid-template-columns:54px minmax(0,1fr)}
   .lyrics-cover{width:52px;height:52px}
   .lyrics-scroll{grid-column:1/-1;border-top:1px dashed var(--bd);padding-top:4px;height:62px}
-  .gh-modal{padding:14px}
+  .desk-modal{padding:14px}
   .gh-top{padding:18px 14px 15px}
-  .contrib-card{padding:12px 12px 12px}
+  .contrib-card{padding:12px}
   .cg{gap:2px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .pw-char,.write-reveal,.av-entry,.r-slice{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
-  .hl{background-size:100% 80%!important}
+  .pw-char,.write-reveal,.av-entry,.r-slice{opacity:1!important;transform:none!important}
+  .hl{background-size:100% 78%!important}
 }
 </style>
 </head>
 <body>
 
-<div class="bg-photo" aria-hidden="true"></div>
 <div class="bg-notebook" aria-hidden="true"></div>
 <div class="bg-scrim" aria-hidden="true"></div>
 
 <main class="shell">
   <div class="wrap">
     <div class="profile-row" id="discord-row">
-      <div class="av zoomable av-entry" id="dv-av" role="button" tabindex="0" aria-label="View full avatar" data-tip="view avatar"><img id="dv-deco" class="av-deco" alt="" hidden><span class="av-status" id="dv-dot" aria-hidden="true"></span></div>
+      <div class="av av-entry" id="dv-av" role="button" tabindex="0" aria-label="View polaroid avatar"><img id="dv-deco" class="av-deco" alt="" hidden><span class="av-status" id="dv-dot" aria-hidden="true"></span></div>
       <div class="profile-copy">
         <div class="name">
           <span id="dv-name" data-write="80" data-step="28">Jules</span>
           <span class="name-badges">
             <span class="device-indicators" id="dv-devices"></span>
-            <span class="badge-item" id="dv-nitro-wrap" data-tip="nitro" hidden>
+            <span class="badge-item" id="dv-nitro-wrap" hidden>
               <img id="dv-nitro" class="nitro-badge" alt="Discord Nitro">
             </span>
           </span>
         </div>
         <div class="discord-activity write-reveal" style="--wd:220ms">
-          <svg id="dv-spotify-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="10" fill="#2c2f37"/><path d="M5.5 9c4.5-1.3 9.5-.7 13 1.3M6.5 12.2c3.7-1 7.8-.5 10.7 1.1M7.4 15.2c3-.8 6.2-.3 8.6.9" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <img id="dv-act-icon" class="activity-icon" alt="">
           <div class="sub" id="dv-act">loading status…</div>
         </div>
       </div>
@@ -519,8 +529,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     </p>
 
     <div class="lyrics-card" id="lyrics-card" aria-live="polite">
-      <div class="lyrics-card-bg" id="lyrics-card-bg" aria-hidden="true"></div>
-      <div class="lyrics-cover art-box" id="lyrics-cover-box">
+      <div class="lyrics-cover art-box" id="lyrics-cover-box" role="button" tabindex="0" aria-label="View current song polaroid">
         <svg class="art-note-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <img id="lyrics-cover" alt="" loading="eager">
       </div>
@@ -545,10 +554,10 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     <footer class="site-footer write-reveal" style="--wd:1320ms">
       <span class="footer-handle" id="footer-handle" data-write="1360" data-step="24">@Jules</span>
       <div class="footer-icons">
-        <a class="foot-btn" href="https://www.tiktok.com/@cutegirlmaid" target="_blank" rel="noopener noreferrer" aria-label="TikTok @cutegirlmaid" data-tip="tiktok · @cutegirlmaid">
+        <a class="foot-btn" href="https://www.tiktok.com/@cutegirlmaid" target="_blank" rel="noopener noreferrer" aria-label="TikTok @cutegirlmaid">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
         </a>
-        <button type="button" class="foot-btn" id="open-gh-btn" aria-label="GitHub popup" data-tip="github · @horribles">
+        <button type="button" class="foot-btn" id="open-gh-btn" aria-label="GitHub profile">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
         </button>
       </div>
@@ -556,25 +565,53 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   </div>
 </main>
 
-<!-- GitHub Popup Modal -->
-<div class="gh-modal" id="gh-modal" role="dialog" aria-modal="true" aria-label="GitHub profile">
-  <div class="gh-panel" id="gh-panel">
+<!-- Polaroid Avatar Modal -->
+<div class="desk-modal" id="pfp-modal" role="dialog" aria-modal="true" aria-label="Avatar polaroid">
+  <div class="polaroid-card desk-slide" id="pfp-panel">
+    <div class="polaroid-tape" aria-hidden="true"></div>
+    <div class="polaroid-photo">
+      <img id="pfp-full-img" src="https://dcdn.dstn.to/avatars/488047218138546179.png?size=512" alt="Profile picture">
+    </div>
+    <div class="polaroid-meta">
+      <span id="pfp-name">Jules</span>
+      <span class="polaroid-right" id="pfp-date">08/09/2018</span>
+    </div>
+  </div>
+</div>
+
+<!-- Polaroid Song Modal -->
+<div class="desk-modal" id="song-modal" role="dialog" aria-modal="true" aria-label="Song polaroid">
+  <div class="polaroid-card desk-slide" id="song-panel">
+    <div class="polaroid-tape" aria-hidden="true"></div>
+    <div class="polaroid-photo">
+      <img id="song-polaroid-img" alt="Song cover">
+    </div>
+    <div class="polaroid-meta">
+      <a class="polaroid-title-link" id="song-polaroid-title" target="_blank" rel="noopener noreferrer"></a>
+      <span class="polaroid-right" id="song-polaroid-dur"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Ripped Paper GitHub Modal -->
+<div class="desk-modal" id="gh-modal" role="dialog" aria-modal="true" aria-label="GitHub profile">
+  <div class="gh-sheet desk-slide" id="gh-panel">
+    <svg class="gh-pattern" aria-hidden="true">
+      <defs>
+        <pattern id="gh-tile" width="88" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+          <path transform="translate(12 12) scale(.86)" fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>
+          <path transform="translate(56 56) scale(.86)" fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#gh-tile)"/>
+    </svg>
     <div class="gh-top">
-      <svg class="gh-pattern" aria-hidden="true">
-        <defs>
-          <pattern id="gh-tile" width="88" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-            <path transform="translate(12 12) scale(.86)" fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>
-            <path transform="translate(56 56) scale(.86)" fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#gh-tile)"/>
-      </svg>
       <div class="av2" id="g-av"></div>
       <b id="g-name">horribles</b>
       <div class="sub" id="g-handle">@horribles · since 2019</div>
       <div class="gb">
-        <button type="button" data-href="https://github.com/horribles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg><span>follow</span></button>
-        <button type="button" id="gh-share-btn" data-copy="https://github.com/horribles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>share</span></button>
+        <a class="gh-action" href="https://github.com/horribles" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg><span>follow</span></a>
+        <button type="button" class="gh-action" id="gh-share-btn" data-copy="https://github.com/horribles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>share</span></button>
       </div>
     </div>
 
@@ -600,7 +637,8 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   </div>
 </div>
 
-<div class="site-tip" id="site-tip" aria-hidden="true"></div>
+<!-- Pure Text Link Embed in Site Font -->
+<div class="bottom-link-embed" id="bottom-link-embed" aria-hidden="true"></div>
 
 <script>
 (() => {
@@ -609,7 +647,8 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   const CONFIG = {
     discordId: '488047218138546179',
     githubUser: 'horribles',
-    statsfmUser: 'screens'
+    statsfmUser: 'screens',
+    accountCreatedDate: '08/09/2018'
   };
 
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -623,6 +662,18 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   };
 
   const NOTE_SVG_HTML = '<svg class="art-note-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+  setText('pfp-date', CONFIG.accountCreatedDate);
+
+  /* Disable Right-Click Context Menu */
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  function formatDuration(ms) {
+    if (!ms || ms <= 0) return '';
+    const totalSec = Math.round(ms / 1000);
+    const min = Math.floor(totalSec / 60);
+    const sec = totalSec % 60;
+    return `${min}:${String(sec).padStart(2, '0')}`;
+  }
 
   /* Pencil Handwriting Character Reveal */
   function animateHandwriting(el, baseDelay = 0, stepMs = 18) {
@@ -704,7 +755,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     }
   }
 
-  function fetchJSON(url, timeoutMs = 4500) {
+  function fetchJSON(url, timeoutMs = 5000) {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : 0;
     return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
@@ -712,7 +763,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
       .finally(() => clearTimeout(timer));
   }
 
-  function cachedFetch(cacheKey, ttlMs, url, timeoutMs = 4500) {
+  function cachedFetch(cacheKey, ttlMs, url, timeoutMs = 5000) {
     const hit = store.get(cacheKey, ttlMs);
     if (hit !== null) return Promise.resolve(hit);
     return fetchJSON(url, timeoutMs)
@@ -724,10 +775,10 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
       });
   }
 
-  /* Rounded-Square Favicon from Discord PFP */
+  /* High-DPI Rounded-Square Favicon from Discord PFP */
   function setRoundedSquareFavicon(url) {
     if (!url) return;
-    const cachedDataUrl = store.get('fav_' + url, 24 * 60 * 60 * 1000);
+    const cachedDataUrl = store.get('fav_hi_' + url, 24 * 60 * 60 * 1000);
     const link = $('site-favicon');
     if (cachedDataUrl) {
       if (link) link.href = cachedDataUrl;
@@ -737,12 +788,14 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     img.crossOrigin = 'anonymous';
     img.onload = () => {
       try {
-        const size = 64;
+        const size = 128;
         const canvas = document.createElement('canvas');
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext('2d');
-        const r = 14;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        const r = 28;
         ctx.beginPath();
         ctx.moveTo(r, 0);
         ctx.arcTo(size, 0, size, size, r);
@@ -753,7 +806,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
         ctx.clip();
         ctx.drawImage(img, 0, 0, size, size);
         const dataUrl = canvas.toDataURL('image/png');
-        store.set('fav_' + url, dataUrl);
+        store.set('fav_hi_' + url, dataUrl);
         if (link) link.href = dataUrl;
       } catch {
         if (link) link.href = url;
@@ -763,75 +816,124 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     img.src = url;
   }
 
-  /* Faded Text-Only Hover Hint Positioned BELOW Target */
-  const siteTip = $('site-tip');
-  let tipTarget = null, tipHideTimer = 0;
-
-  function showSiteTip(el) {
-    const text = el?.dataset?.tip;
-    if (!text) { hideSiteTip(); return; }
-    clearTimeout(tipHideTimer);
-    tipTarget = el;
-    siteTip.textContent = text;
-    const r = el.getBoundingClientRect();
-    const tw = siteTip.offsetWidth || 100;
-    const cx = Math.max(tw / 2 + 10, Math.min(window.innerWidth - tw / 2 - 10, r.left + r.width / 2));
-    siteTip.style.left = cx + 'px';
-    siteTip.style.top = (r.bottom + 4) + 'px';
-    siteTip.classList.add('on');
-  }
-  function hideSiteTip() {
-    clearTimeout(tipHideTimer);
-    tipTarget = null;
-    tipHideTimer = setTimeout(() => siteTip.classList.remove('on'), 60);
+  /* Pure Text Link Embed in Site Font */
+  const bottomEmbed = $('bottom-link-embed');
+  function updateBottomLink(el) {
+    const link = el?.closest?.('a[href]');
+    if (!link?.href) { bottomEmbed.classList.remove('on'); return; }
+    bottomEmbed.textContent = link.href.replace(/^https?:\/\//, '');
+    bottomEmbed.classList.add('on');
   }
 
-  document.addEventListener('mouseover', e => {
-    const el = e.target.closest('[data-tip]');
-    if (el) { if (el !== tipTarget) showSiteTip(el); }
-    else if (tipTarget) { hideSiteTip(); }
-  });
-  document.addEventListener('focusin', e => { const el = e.target.closest?.('[data-tip]'); if (el) showSiteTip(el); });
-  document.addEventListener('focusout', e => { if (e.target.closest?.('[data-tip]')) hideSiteTip(); });
-  document.addEventListener('mouseleave', hideSiteTip);
-  document.addEventListener('mousedown', hideSiteTip);
-  document.addEventListener('scroll', hideSiteTip, true);
-  window.addEventListener('blur', hideSiteTip);
+  document.addEventListener('mouseover', e => updateBottomLink(e.target));
+  document.addEventListener('focusin', e => updateBottomLink(e.target));
+  document.addEventListener('focusout', () => bottomEmbed.classList.remove('on'));
+  document.addEventListener('mouseleave', () => bottomEmbed.classList.remove('on'));
+  document.addEventListener('mousedown', () => bottomEmbed.classList.remove('on'));
+  document.addEventListener('scroll', () => bottomEmbed.classList.remove('on'), true);
+  window.addEventListener('blur', () => bottomEmbed.classList.remove('on'));
 
-  /* External Link Handling & Avatar Zoom */
-  function openExternal(url) {
-    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  /* Random-Angle Desk-Slide Modal Controller with Random Rest Tilt */
+  const SLIDE_VECTORS = [
+    { x: '-105vw', y: '20vh', r: -10 },
+    { x: '105vw', y: '18vh', r: 10 },
+    { x: '-100vw', y: '-20vh', r: 9 },
+    { x: '100vw', y: '-18vh', r: -9 },
+    { x: '-16vw', y: '100vh', r: -6 },
+    { x: '16vw', y: '-100vh', r: 6 }
+  ];
+
+  function pickRandomTrajectory(panelEl) {
+    const restDeg = Number((Math.random() * 6 - 3).toFixed(1));
+    const inIdx = Math.floor(Math.random() * SLIDE_VECTORS.length);
+    let outIdx = Math.floor(Math.random() * (SLIDE_VECTORS.length - 1));
+    if (outIdx >= inIdx) outIdx++;
+    const inc = SLIDE_VECTORS[inIdx];
+    const out = SLIDE_VECTORS[outIdx];
+    const s = panelEl.style;
+    s.setProperty('--rest-rot', restDeg + 'deg');
+    s.setProperty('--in-x', inc.x);
+    s.setProperty('--in-y', inc.y);
+    s.setProperty('--in-r', inc.r + 'deg');
+    s.setProperty('--out-x', out.x);
+    s.setProperty('--out-y', out.y);
+    s.setProperty('--out-r', out.r + 'deg');
   }
-  document.addEventListener('click', e => {
-    const target = e.target.closest('[data-href]');
-    if (target) { e.preventDefault(); openExternal(target.dataset.href); }
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const target = e.target.closest?.('[data-href]');
-    if (target && target.tagName !== 'BUTTON') { e.preventDefault(); openExternal(target.dataset.href); }
-  });
 
-  let currentAvatarFullUrl = '';
+  function setupDeskModal(modalEl, panelEl) {
+    let closeTimer = 0;
+    const open = () => {
+      clearTimeout(closeTimer);
+      pickRandomTrajectory(panelEl);
+      modalEl.classList.remove('closing');
+      panelEl.style.animation = 'none';
+      void panelEl.offsetWidth;
+      panelEl.style.animation = '';
+      modalEl.classList.add('on');
+    };
+    const close = () => {
+      if (!modalEl.classList.contains('on') || modalEl.classList.contains('closing')) return;
+      modalEl.classList.add('closing');
+      modalEl.classList.remove('on');
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        modalEl.classList.remove('closing');
+      }, 320);
+    };
+    modalEl.addEventListener('click', e => {
+      if (!panelEl.contains(e.target)) close();
+    });
+    return { open, close, isOpen: () => modalEl.classList.contains('on') };
+  }
+
+  const pfpDesk = setupDeskModal($('pfp-modal'), $('pfp-panel'));
+  const songDesk = setupDeskModal($('song-modal'), $('song-panel'));
+  const ghDesk = setupDeskModal($('gh-modal'), $('gh-panel'));
+
+  let activeSongInfo = null;
+
+  function openSongPolaroid(info) {
+    if (!info?.title) return;
+    const imgEl = $('song-polaroid-img');
+    const titleEl = $('song-polaroid-title');
+    const durEl = $('song-polaroid-dur');
+    imgEl.src = info.img || $('lyrics-cover').src || '';
+    imgEl.alt = info.title;
+    titleEl.textContent = info.title;
+    titleEl.href = info.url || `https://stats.fm/${CONFIG.statsfmUser}`;
+    durEl.textContent = info.duration || '';
+    songDesk.open();
+  }
+
   const dvAv = $('dv-av');
-  const openFullAvatar = () => { if (currentAvatarFullUrl) openExternal(currentAvatarFullUrl); };
-  dvAv.addEventListener('click', openFullAvatar);
+  dvAv.addEventListener('click', e => { e.stopPropagation(); pfpDesk.open(); });
   dvAv.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFullAvatar(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pfpDesk.open(); }
   });
 
-  /* GitHub Popup Modal */
-  const ghModal = $('gh-modal');
+  const lyricsCoverBox = $('lyrics-cover-box');
+  lyricsCoverBox.addEventListener('click', e => {
+    e.stopPropagation();
+    if (activeSongInfo) openSongPolaroid(activeSongInfo);
+  });
+  lyricsCoverBox.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && activeSongInfo) {
+      e.preventDefault();
+      openSongPolaroid(activeSongInfo);
+    }
+  });
+
   $('open-gh-btn').addEventListener('click', e => {
     e.stopPropagation();
-    hideSiteTip();
-    ghModal.classList.add('on');
+    ghDesk.open();
   });
-  ghModal.addEventListener('click', e => {
-    if (!$('gh-panel').contains(e.target)) ghModal.classList.remove('on');
-  });
+
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && ghModal.classList.contains('on')) ghModal.classList.remove('on');
+    if (e.key === 'Escape') {
+      pfpDesk.close();
+      songDesk.close();
+      ghDesk.close();
+    }
   });
 
   const shareBtn = $('gh-share-btn');
@@ -843,54 +945,99 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     shareTimer = setTimeout(() => { shareBtn.querySelector('span').textContent = 'share'; }, 1200);
   });
 
-  /* Cover Art Resolver with Deduplication & Cache */
+  /* Resilient Cover Art Resolver (Direct URL + iTunes Search API with JSONP Fallback) */
   const ART_PROMISES = Object.create(null);
-  function resolveCoverArt(directUrl, term) {
-    const cleanDirect = (directUrl || '').trim();
-    const q = (term || '').trim();
-    const cacheKey = cleanDirect || ('q:' + q.toLowerCase());
-    if (!cacheKey || cacheKey === 'q:') return Promise.resolve('');
 
-    const cached = store.get('art_' + cacheKey, 24 * 60 * 60 * 1000);
-    if (typeof cached === 'string') return Promise.resolve(cached);
-    if (ART_PROMISES[cacheKey]) return ART_PROMISES[cacheKey];
+  function upgradeArtworkUrl(url) {
+    if (!url || typeof url !== 'string') return '';
+    return url
+      .replace(/\/\d+x\d+bb\./, '/600x600bb.')
+      .replace(/\/image\/ab67616d0000[a-z0-9]+/, '/image/ab67616d0000b273');
+  }
 
-    const checkImg = url => new Promise(resolve => {
+  function checkImageLoads(url, timeoutMs = 4500) {
+    return new Promise(resolve => {
       if (!url) { resolve(''); return; }
       const probe = new Image();
-      const t = setTimeout(() => { probe.src = ''; resolve(''); }, 3200);
+      const t = setTimeout(() => { probe.src = ''; resolve(''); }, timeoutMs);
       probe.onload = () => { clearTimeout(t); resolve(url); };
       probe.onerror = () => { clearTimeout(t); resolve(''); };
       probe.src = url;
     });
+  }
+
+  function searchItunesArtwork(term) {
+    const q = (term || '').trim();
+    if (!q) return Promise.resolve('');
+    const endpoint = `https://itunes.apple.com/search?media=music&entity=song&limit=1&term=${encodeURIComponent(q)}`;
+    return fetchJSON(endpoint, 4000)
+      .then(r => {
+        const hit = r?.results?.[0];
+        const raw = hit?.artworkUrl100 || hit?.artworkUrl60 || '';
+        return raw ? raw.replace(/\d+x\d+bb/, '600x600bb') : '';
+      })
+      .catch(() => new Promise(resolve => {
+        const cbName = '__rkItunesCb_' + Math.random().toString(36).slice(2);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); resolve(''); }, 4000);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+        }
+        window[cbName] = data => {
+          cleanup();
+          const hit = data?.results?.[0];
+          const raw = hit?.artworkUrl100 || hit?.artworkUrl60 || '';
+          resolve(raw ? raw.replace(/\d+x\d+bb/, '600x600bb') : '');
+        };
+        script.onerror = () => { cleanup(); resolve(''); };
+        script.src = `${endpoint}&callback=${cbName}`;
+        document.body.appendChild(script);
+      }));
+  }
+
+  function resolveCoverArt(directUrl, terms) {
+    const cleanDirect = upgradeArtworkUrl((directUrl || '').trim());
+    const termList = (Array.isArray(terms) ? terms : [terms])
+      .map(s => (s || '').trim())
+      .filter(Boolean);
+    const cacheKey = (cleanDirect || '') + '||' + termList.join('|').toLowerCase();
+    if (!cleanDirect && !termList.length) return Promise.resolve('');
+
+    const cached = store.get('art_v5_' + cacheKey, 24 * 60 * 60 * 1000);
+    if (typeof cached === 'string' && cached) return Promise.resolve(cached);
+    if (ART_PROMISES[cacheKey]) return ART_PROMISES[cacheKey];
 
     const job = (async () => {
       if (cleanDirect) {
-        const ok = await checkImg(cleanDirect);
-        if (ok) { store.set('art_' + cacheKey, ok); return ok; }
+        const ok = await checkImageLoads(cleanDirect, 4500);
+        if (ok) { store.set('art_v5_' + cacheKey, ok); return ok; }
       }
-      if (!q) return '';
-      const hit = await fetchJSON(`https://itunes.apple.com/search?media=music&entity=song&limit=1&term=${encodeURIComponent(q)}`, 3200)
-        .then(r => r?.results?.[0])
-        .catch(() => null);
-      const raw = hit?.artworkUrl100 || hit?.artworkUrl60 || '';
-      const hi = raw ? raw.replace(/\d+x\d+bb/, '300x300bb') : '';
-      const verified = hi ? await checkImg(hi) : '';
-      if (verified) store.set('art_' + cacheKey, verified);
-      return verified;
+      for (const q of termList) {
+        const candidate = await searchItunesArtwork(q);
+        if (candidate) {
+          const verified = await checkImageLoads(candidate, 4500);
+          if (verified) {
+            store.set('art_v5_' + cacheKey, verified);
+            return verified;
+          }
+        }
+      }
+      return '';
     })().finally(() => { delete ART_PROMISES[cacheKey]; });
 
     ART_PROMISES[cacheKey] = job;
     return job;
   }
 
-  function applyArtToBox(box, imgEl, directUrl, term, onLoaded) {
+  function applyArtToBox(box, imgEl, directUrl, terms, onResolved) {
     box.classList.remove('loaded');
-    resolveCoverArt(directUrl, term).then(url => {
+    resolveCoverArt(directUrl, terms).then(url => {
       if (!url) return;
       imgEl.onload = () => {
         box.classList.add('loaded');
-        if (onLoaded) onLoaded(url);
+        if (onResolved) onResolved(url);
       };
       imgEl.onerror = () => {
         imgEl.removeAttribute('src');
@@ -901,10 +1048,10 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   }
 
   /* Discord Presence + BitChord / Spotify Lyrics Card */
-  const STATUS_COLORS = { online: '#2c2f37', idle: '#686e7c', dnd: '#444852', offline: '#9ea4b2' };
+  const STATUS_COLORS = { online: '#2b2927', idle: '#7d7771', dnd: '#524e4a', offline: '#a69f98' };
   function renderStatusGlyph(status) {
     const c = STATUS_COLORS[status] || STATUS_COLORS.offline;
-    if (status === 'dnd') return `<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" fill="${c}"/><rect x="3" y="4.9" width="6" height="2.2" rx="1.1" fill="#ffffff"/></svg>`;
+    if (status === 'dnd') return `<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" fill="${c}"/><rect x="3" y="4.9" width="6" height="2.2" rx="1.1" fill="#faf7f2"/></svg>`;
     if (status === 'idle') return `<svg viewBox="0 0 12 12"><mask id="m-idle"><rect width="12" height="12" fill="#fff"/><circle cx="3.6" cy="3.6" r="3.6" fill="#000"/></mask><circle cx="6" cy="6" r="5.5" fill="${c}" mask="url(#m-idle)"/></svg>`;
     if (status === 'online') return `<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" fill="${c}"/></svg>`;
     return `<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.3" fill="none" stroke="${c}" stroke-width="2.4"/></svg>`;
@@ -921,16 +1068,14 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     if (!host) return;
     if (d.discord_status === 'offline') { host.innerHTML = ''; return; }
     const active = [];
-    if (d.active_on_discord_desktop) active.push(['active on desktop', DEVICE_SVGS.desktop]);
-    if (d.active_on_discord_web) active.push(['active on web', DEVICE_SVGS.web]);
-    if (d.active_on_discord_mobile) active.push(['active on mobile', DEVICE_SVGS.mobile]);
+    if (d.active_on_discord_desktop) active.push(DEVICE_SVGS.desktop);
+    if (d.active_on_discord_web) active.push(DEVICE_SVGS.web);
+    if (d.active_on_discord_mobile) active.push(DEVICE_SVGS.mobile);
     host.style.color = STATUS_COLORS[d.discord_status] || STATUS_COLORS.online;
-    host.innerHTML = active.map(([tip, svg]) =>
-      `<span class="badge-item" data-tip="${tip}">${svg}</span>`
-    ).join('');
+    host.innerHTML = active.map(svg => `<span class="badge-item">${svg}</span>`).join('');
   }
 
-  const avatarUrl = (u, size = 256) =>
+  const avatarUrl = (u, size = 512) =>
     u?.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith('a_') ? 'gif' : 'png'}?size=${size}` : '';
 
   let activeDeco = '';
@@ -941,7 +1086,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     activeDeco = asset;
     img.onload = () => { img.hidden = false; };
     img.onerror = () => { img.hidden = true; };
-    img.src = `https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=96&passthrough=true`;
+    img.src = `https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=160&passthrough=true`;
   }
 
   function applyDiscordProfileExtras(p) {
@@ -954,7 +1099,6 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     const iconHash = nitro?.icon || ((p.premium_type > 0 || p.premium_since) ? '2ba85e8026a8614b640c2837bcdfe21b' : '');
     if (iconHash) {
       const wrap = $('dv-nitro-wrap'), img = $('dv-nitro');
-      wrap.dataset.tip = 'nitro';
       img.onload = () => { wrap.hidden = false; };
       img.onerror = () => { wrap.hidden = true; };
       img.src = `https://cdn.discordapp.com/badge-icons/${iconHash}.png`;
@@ -966,76 +1110,35 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     .then(applyDiscordProfileExtras)
     .catch(() => {});
 
-  const APP_ICON_CACHE = Object.create(null);
-  const APP_FALLBACKS = [
-    [/bitchord/i, 'https://cdn.simpleicons.org/applemusic/1b1d22'],
-    [/\bzed\b/i, 'https://cdn.simpleicons.org/zedindustries/1b1d22'],
-    [/visual studio code|\bvscode\b/i, 'https://cdn.simpleicons.org/visualstudiocode/1b1d22'],
-    [/minecraft|lunar|modrinth/i, 'https://cdn.simpleicons.org/minecraft/1b1d22'],
-    [/roblox|sober/i, 'https://cdn.simpleicons.org/roblox/1b1d22'],
-    [/neovim|\bnvim\b/i, 'https://cdn.simpleicons.org/neovim/1b1d22'],
-    [/discord|vesktop/i, 'https://cdn.simpleicons.org/discord/1b1d22']
-  ];
-  let lastActKey = '', actIconSeq = 0;
-
   function parseDiscordAsset(raw, appId) {
     if (!raw || typeof raw !== 'string') return '';
+    if (raw.startsWith('mp:external/')) {
+      const rest = raw.slice('mp:external/'.length);
+      const slash = rest.indexOf('/');
+      if (slash !== -1) {
+        const host = rest.slice(0, slash);
+        const path = rest.slice(slash + 1);
+        if (/^https?$/i.test(host)) return `https://${path}`;
+      }
+      return 'https://media.discordapp.net/external/' + rest;
+    }
     if (raw.startsWith('mp:')) return 'https://media.discordapp.net/' + raw.slice(3);
     if (raw.startsWith('spotify:')) return 'https://i.scdn.co/image/' + raw.slice(8);
     if (/^https?:\/\//.test(raw)) return raw;
-    return appId ? `https://cdn.discordapp.com/app-assets/${appId}/${raw}.png?size=64` : '';
-  }
-
-  function fetchRpcIcon(appId) {
-    if (!appId) return Promise.resolve('');
-    if (appId in APP_ICON_CACHE) return Promise.resolve(APP_ICON_CACHE[appId]);
-    const cached = store.get('rpc_' + appId, 24 * 60 * 60 * 1000);
-    if (cached !== null) return Promise.resolve((APP_ICON_CACHE[appId] = cached));
-    return fetchJSON(`https://discord.com/api/v10/applications/${appId}/rpc`, 3500)
-      .then(a => {
-        const u = a?.icon ? `https://cdn.discordapp.com/app-icons/${appId}/${a.icon}.png?size=64` : '';
-        store.set('rpc_' + appId, u);
-        return (APP_ICON_CACHE[appId] = u);
-      })
-      .catch(() => (APP_ICON_CACHE[appId] = ''));
-  }
-
-  function tryIconList(el, urls, seq) {
-    const list = [...new Set(urls.filter(Boolean))];
-    let idx = 0;
-    const next = () => {
-      if (seq !== actIconSeq) return;
-      if (idx >= list.length) { el.style.display = 'none'; el.removeAttribute('src'); return; }
-      const u = list[idx++];
-      el.onload = () => { if (seq === actIconSeq) el.style.display = 'block'; };
-      el.onerror = next;
-      el.src = u;
-    };
-    next();
-  }
-
-  function setActivityIcon(act) {
-    const el = $('dv-act-icon');
-    if (!el) return;
-    if (!act) { lastActKey = ''; actIconSeq++; el.style.display = 'none'; el.removeAttribute('src'); return; }
-    const key = [act.application_id, act.name, act.assets?.large_image, act.assets?.small_image].join('|');
-    if (key === lastActKey) return;
-    lastActKey = key;
-    const seq = ++actIconSeq;
-    const urls = act.assets
-      ? [parseDiscordAsset(act.assets.large_image, act.application_id), parseDiscordAsset(act.assets.small_image, act.application_id)]
-      : [];
-    const fb = APP_FALLBACKS.find(([re]) => re.test(act.name || ''))?.[1] || '';
-    if (act.application_id) {
-      fetchRpcIcon(act.application_id).then(rpcUrl => { if (seq === actIconSeq) tryIconList(el, [...urls, rpcUrl, fb], seq); });
-    } else {
-      tryIconList(el, [...urls, fb], seq);
-    }
+    return appId ? `https://cdn.discordapp.com/app-assets/${appId}/${raw}.png?size=512` : '';
   }
 
   function resolveMusicTrack(d) {
     if (d.listening_to_spotify && d.spotify) {
-      return { ...d.spotify, sourceLabel: 'Spotify', isSpotify: true };
+      const durMs = d.spotify.timestamps?.end && d.spotify.timestamps?.start
+        ? Math.max(0, d.spotify.timestamps.end - d.spotify.timestamps.start)
+        : 0;
+      return {
+        ...d.spotify,
+        sourceLabel: 'Spotify',
+        durationStr: formatDuration(durMs),
+        url: d.spotify.track_id ? `https://open.spotify.com/track/${d.spotify.track_id}` : ''
+      };
     }
     const acts = d.activities || [];
     const musicAct = acts.find(x =>
@@ -1052,6 +1155,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     const timestamps = start && end && end > start
       ? { start, end }
       : (start ? { start, end: start + 180000 } : null);
+    const durMs = start && end && end > start ? end - start : 0;
 
     return {
       track_id: `${musicAct.application_id || musicAct.name}|${song}|${artist}`,
@@ -1060,7 +1164,8 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
       album_art_url: art,
       timestamps,
       sourceLabel: musicAct.name || 'BitChord',
-      isSpotify: false
+      durationStr: formatDuration(durMs),
+      url: `https://stats.fm/${CONFIG.statsfmUser}`
     };
   }
 
@@ -1256,13 +1361,13 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
 
   function updateTrack(s) {
     if (!s || !s.song) {
+      activeSongInfo = null;
       SPD = null; stopPlaybackLoop();
       lyricsCardEl.classList.remove('on');
       setText('lyrics-title', '');
       setText('lyrics-artist', '');
       $('lyrics-cover').removeAttribute('src');
-      $('lyrics-cover-box').classList.remove('loaded');
-      $('lyrics-card-bg').style.backgroundImage = '';
+      lyricsCoverBox.classList.remove('loaded');
       $('lyrics-prog').style.transform = 'scaleX(0)';
       renderLyricStatus('');
       LI = -1;
@@ -1271,12 +1376,30 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     const changed = s.track_id !== LKY;
     const wasHidden = !lyricsCardEl.classList.contains('on');
     SPD = s;
+    activeSongInfo = {
+      title: s.song,
+      duration: s.durationStr || '',
+      url: s.url || `https://stats.fm/${CONFIG.statsfmUser}`,
+      img: s.album_art_url || ''
+    };
     lyricsCardEl.classList.add('on');
     setWrittenText('lyrics-title', s.song, 16);
     setWrittenText('lyrics-artist', s.artist.replace(/;\s*/g, ', '), 12);
 
-    applyArtToBox($('lyrics-cover-box'), $('lyrics-cover'), s.album_art_url, `${s.artist} ${s.song}`, url => {
-      if (LKY === s.track_id || !changed) $('lyrics-card-bg').style.backgroundImage = `url("${url}")`;
+    if (changed) {
+      const tilt = (Math.random() * 7 - 3.5).toFixed(1) + 'deg';
+      lyricsCoverBox.style.setProperty('--cover-tilt', tilt);
+    }
+    const cleanSong = s.song.replace(/\s*[\(\[].*?[\)\]]\s*/g, ' ').trim() || s.song;
+    const primaryArtist = s.artist.split(/,|;|&|feat\.|ft\./i)[0].trim() || s.artist;
+    applyArtToBox(lyricsCoverBox, $('lyrics-cover'), s.album_art_url, [
+      `${cleanSong} ${primaryArtist}`,
+      `${s.song} ${s.artist}`,
+      cleanSong
+    ], resolvedUrl => {
+      if (activeSongInfo && activeSongInfo.title === s.song) {
+        activeSongInfo.img = resolvedUrl;
+      }
     });
 
     if (changed) {
@@ -1292,16 +1415,20 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   let lastDisplayName = 'Jules', lastStatusText = '';
   function applyLanyard(d) {
     const u = d.discord_user;
+    if (!u) return;
     const displayName = u.global_name || u.username;
-    const av = avatarUrl(u, 256);
-    currentAvatarFullUrl = avatarUrl(u, 1024);
+    const av = avatarUrl(u, 512);
     const track = resolveMusicTrack(d);
 
     if (av) {
-      dvAv.style.backgroundImage = `url("${av}")`;
+      $('dv-av').style.backgroundImage = `url("${av}")`;
+      $('pfp-full-img').src = av;
       setRoundedSquareFavicon(av);
     }
-    if (displayName) document.title = displayName;
+    if (displayName) {
+      document.title = displayName;
+      setText('pfp-name', displayName);
+    }
     if (u.avatar_decoration_data) applyAvatarDecoration(u.avatar_decoration_data);
 
     $('dv-dot').innerHTML = renderStatusGlyph(d.discord_status);
@@ -1326,13 +1453,11 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
       lastStatusText = statusText;
       setWrittenText('dv-act', statusText, 14);
     }
-    $('dv-spotify-icon').hidden = !track?.isSpotify;
-    setActivityIcon(track?.isSpotify ? null : (track ? other || { name: track.sourceLabel } : other));
   }
 
   let wsConnected = false, wsBackoff = 2500;
   function pollLanyard() {
-    fetchJSON('https://api.lanyard.rest/v1/users/' + CONFIG.discordId, 3500)
+    fetchJSON('https://api.lanyard.rest/v1/users/' + CONFIG.discordId, 5000)
       .then(r => { if (r?.data) applyLanyard(r.data); })
       .catch(() => setText('dv-act', 'status unavailable'));
   }
@@ -1368,15 +1493,13 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   }
   connectLanyardSocket();
 
-  /* Recently Played Strip (Stats.fm with Fast Parallel Fallback) */
-  const SF_TRANSPORTS = [
-    path => fetchJSON('https://api.stats.fm/api/v1' + path, 2800),
-    path => fetchJSON('https://beta-api.stats.fm/api/v1' + path, 2800),
-    path => fetchJSON('https://corsproxy.io/?url=' + encodeURIComponent('https://api.stats.fm/api/v1' + path), 3500),
-    path => fetchJSON('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent('https://api.stats.fm/api/v1' + path), 3500)
+  /* Recently Played Strip (Stats.fm with Reliable Fallback) */
+  const SF_ENDPOINTS = [
+    path => `https://api.stats.fm/api/v1${path}`,
+    path => `https://beta-api.stats.fm/api/v1${path}`,
+    path => `https://corsproxy.io/?url=${encodeURIComponent('https://api.stats.fm/api/v1' + path)}`,
+    path => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent('https://api.stats.fm/api/v1' + path)}`
   ];
-  let sfTransportIdx = Number(store.get('sf_t_idx', 60 * 60 * 1000));
-  if (!Number.isInteger(sfTransportIdx) || sfTransportIdx < 0 || sfTransportIdx >= SF_TRANSPORTS.length) sfTransportIdx = -1;
 
   function hasStatsPayload(res) {
     if (!res || typeof res !== 'object') return false;
@@ -1384,21 +1507,13 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
   }
 
   async function sfCall(path) {
-    if (sfTransportIdx >= 0) {
+    for (const makeUrl of SF_ENDPOINTS) {
       try {
-        const res = await SF_TRANSPORTS[sfTransportIdx](path);
+        const res = await fetchJSON(makeUrl(path), 4000);
         if (hasStatsPayload(res)) return res;
       } catch {}
     }
-    const candidates = SF_TRANSPORTS.map((fn, i) =>
-      fn(path).then(res => {
-        if (!hasStatsPayload(res)) throw new Error('empty payload');
-        sfTransportIdx = i;
-        store.set('sf_t_idx', i);
-        return res;
-      })
-    );
-    return Promise.any(candidates);
+    throw new Error('All Stats.fm endpoints failed');
   }
 
   const recentStripEl = $('recent-strip'), recentStatusEl = $('recent-status');
@@ -1417,24 +1532,32 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     if (!items?.length) return;
     recentStripEl.innerHTML = '';
     items.slice(0, 18).forEach((t, idx) => {
-      const a = mk('a', 'r-slice art-box');
-      a.style.setProperty('--sd', `${780 + idx * 32}ms`);
-      a.dataset.href = t.url;
-      a.setAttribute('role', 'link');
-      a.tabIndex = 0;
-      a.dataset.label = `${t.name} · ${t.artist}`;
-      a.dataset.tip = `${t.name} — ${t.artist}`;
-      a.innerHTML = NOTE_SVG_HTML;
+      const btn = mk('button', 'r-slice art-box');
+      btn.type = 'button';
+      btn.style.setProperty('--sd', `${780 + idx * 32}ms`);
+      btn.dataset.label = `${t.name} · ${t.artist}`;
+      btn.setAttribute('aria-label', `${t.name} by ${t.artist}`);
+      btn.innerHTML = NOTE_SVG_HTML;
       const img = new Image();
       img.alt = ''; img.loading = 'eager'; img.decoding = 'async';
-      a.appendChild(img);
-      applyArtToBox(a, img, t.img, `${t.artist} ${t.name}`);
-      recentStripEl.appendChild(a);
+      btn.appendChild(img);
+      const cleanName = t.name.replace(/\s*[\(\[].*?[\)\]]\s*/g, ' ').trim() || t.name;
+      applyArtToBox(btn, img, t.img, [`${cleanName} ${t.artist}`, `${t.name} ${t.artist}`, cleanName]);
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        openSongPolaroid({
+          title: t.name,
+          duration: t.duration || '',
+          url: t.url,
+          img: img.currentSrc || img.src || t.img || ''
+        });
+      });
+      recentStripEl.appendChild(btn);
     });
   }
 
   (async function loadRecent() {
-    const cacheKey = 'recent_v3_' + CONFIG.statsfmUser;
+    const cacheKey = 'recent_v4_' + CONFIG.statsfmUser;
     const cached = store.get(cacheKey, 2 * 60 * 1000);
     if (cached?.length) renderRecentSlices(cached);
 
@@ -1460,6 +1583,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
         return {
           name: t.name || '',
           artist,
+          duration: formatDuration(t.durationMs || 0),
           img: album?.image || t.image || '',
           url: sp ? `https://open.spotify.com/track/${sp}` : `https://stats.fm/${CONFIG.statsfmUser}`
         };
@@ -1474,7 +1598,7 @@ svg{width:15px;height:15px;fill:currentColor;flex:none}
     }
   })();
 
-  /* GitHub Popup Data */
+  /* Ripped Paper GitHub Sheet Data */
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function formatDdMm(iso) {
     const [, m, d] = iso.split('-');
